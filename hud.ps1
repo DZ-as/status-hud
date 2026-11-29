@@ -125,7 +125,7 @@ function Brush([string]$hex) {
 
 # ------------------------------------------------------------------ window
 $CARD_W = 360.0
-$CARD_H = 100.0
+$CARD_H = 88.0
 $GAP_TOP = 6.0
 $HIDDEN_TOP = -12000.0
 
@@ -140,8 +140,8 @@ $xaml = @'
         Topmost="True"
         ResizeMode="NoResize"
         ShowActivated="False"
-        Width="360" Height="100"
-        Left="0" Top="-12000">
+        SizeToContent="Height"
+        Width="360">
   <Border x:Name="Card"
           CornerRadius="12"
           Background="#F2131720"
@@ -194,15 +194,22 @@ $script:Tick = 0
 $script:SignalSeen = ''
 $script:Snapshot = $null
 
+function Get-CardHeight {
+  $h = 0.0
+  try { $h = [double]$script:Window.ActualHeight } catch { $h = 0 }
+  if ($h -lt 20) { $h = $CARD_H }
+  return $h
+}
+
 function Apply-Position {
   $wa = [System.Windows.SystemParameters]::WorkArea
   $script:Window.Width = $CARD_W
-  $script:Window.Height = $CARD_H
+  # height comes from SizeToContent; only the width is driven here
   switch ($Anchor) {
     'top-left' { $script:Window.Left = $wa.Left + 12; $script:Window.Top = $wa.Top + $GAP_TOP }
     'top-right' { $script:Window.Left = $wa.Right - $CARD_W - 12; $script:Window.Top = $wa.Top + $GAP_TOP }
-    'bottom-left' { $script:Window.Left = $wa.Left + 12; $script:Window.Top = $wa.Bottom - $CARD_H - 12 }
-    'bottom-right' { $script:Window.Left = $wa.Right - $CARD_W - 12; $script:Window.Top = $wa.Bottom - $CARD_H - 12 }
+    'bottom-left' { $script:Window.Left = $wa.Left + 12; $script:Window.Top = $wa.Bottom - (Get-CardHeight) - 12 }
+    'bottom-right' { $script:Window.Left = $wa.Right - $CARD_W - 12; $script:Window.Top = $wa.Bottom - (Get-CardHeight) - 12 }
     default {
       $script:Window.Left = $wa.Left + [math]::Round(($wa.Width - $CARD_W) / 2)
       $script:Window.Top = $wa.Top + $GAP_TOP

@@ -1,6 +1,6 @@
 {
   "name": "@local/session-status-hud",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "Popup reminder for DSH sessions: shows a small card when a session finishes, fails, or needs you.",
