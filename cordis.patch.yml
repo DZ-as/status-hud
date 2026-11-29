@@ -8,4 +8,6 @@
         autoShowMs: 2500
         appId: com.deepseek.dsh
         gameMode: true
+        popup: true
+        popupMs: 2500
         minNotifyMs: 8000

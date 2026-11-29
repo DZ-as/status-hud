@@ -77,6 +77,8 @@ function readOptions(config) {
     finishedLingerMs: num(c.finishedLingerMs, 120000),
     idleResetMs: num(c.idleResetMs, 90000),
     gameMode: c.gameMode !== false,
+    popup: c.popup !== false,
+    popupMs: num(c.popupMs, 2500),
     autoShowMs: num(c.autoShowMs, 2500),
     eventLingerMs: num(c.eventLingerMs, 8000),
     maxSessions: Math.max(1, num(c.maxSessions, 6)),
@@ -511,6 +513,8 @@ export function apply(ctx, config = {}) {
       autoShowMs: options.autoShowMs,
       hint: '单击跳转 · 按住右键移除',
       gameMode: options.gameMode,
+      popup: options.popup,
+      popupMs: options.popupMs,
       updatedAt: now,
     }
   }

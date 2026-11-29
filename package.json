@@ -1,9 +1,9 @@
 {
   "name": "@local/session-status-hud",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Always-on-top desktop status badge and Windows notifications for live DSH sessions.",
+  "description": "Popup reminder for DSH sessions: shows a small card when a session finishes, fails, or needs you.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
